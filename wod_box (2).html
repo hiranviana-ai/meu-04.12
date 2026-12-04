@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#101610">
+<title>WOD BOX | Biblioteca de Treinos</title>
+<style>
+:root{--bg:#0b0e0b;--panel:#151b15;--panel2:#1d261d;--line:#303b30;--text:#f2f4ed;--muted:#a8b1a3;--green:#a6e044;--yellow:#f5c542;--red:#ef5b50}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 85% 0%,#263321 0,transparent 32%),var(--bg);color:var(--text);font-family:Inter,Arial,sans-serif}
+header{position:sticky;top:0;z-index:5;background:#0b0e0bed;backdrop-filter:blur(12px);border-bottom:1px solid var(--line);padding:14px 4vw;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:950;letter-spacing:1px;font-size:21px}.brand-mark{width:38px;height:38px;border-radius:10px;background:var(--green);color:#101610;display:grid;place-items:center;font-weight:1000;font-size:21px}.brand span:last-child{color:var(--green)}
+.header-actions{display:flex;gap:8px;flex-wrap:wrap}button,.btn{border:1px solid var(--line);background:var(--panel2);color:var(--text);padding:10px 14px;border-radius:9px;font-weight:750;cursor:pointer}button:hover,.btn:hover{border-color:var(--green)}button.primary{background:var(--green);border-color:var(--green);color:#11180d}button.warn{border-color:#74413b;color:#ff9c91}
+main{max-width:1200px;margin:auto;padding:28px 4vw 60px}.hero{display:flex;justify-content:space-between;align-items:end;gap:20px;margin:18px 0 24px}.eyebrow{color:var(--green);font-size:12px;font-weight:900;letter-spacing:2px}.hero h1{font-size:clamp(30px,5vw,54px);line-height:1;margin:9px 0}.hero p{color:var(--muted);max-width:650px;line-height:1.5;margin:0}.hero-mark{font-size:70px;opacity:.8}
+.search-row{display:flex;gap:10px;margin:22px 0 14px}.search-row input{flex:1;min-width:0}.field,input,textarea,select{width:100%;background:#0d120d;border:1px solid var(--line);border-radius:9px;color:var(--text);padding:12px 13px;font:inherit;outline:none}.field:focus,input:focus,textarea:focus,select:focus{border-color:var(--green)}.filters{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0 24px}.filter{font-size:13px;padding:9px 12px;border-radius:30px}.filter.active{background:var(--green);border-color:var(--green);color:#11180d}
+.section-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:28px 0 14px}.section-head h2{font-size:19px;margin:0}.count{color:var(--muted);font-size:13px}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:14px}.card{background:linear-gradient(145deg,#1b241a,#121712);border:1px solid var(--line);border-radius:14px;padding:17px;display:flex;flex-direction:column;min-height:220px}.card-top{display:flex;justify-content:space-between;gap:8px;align-items:center}.tag{font-size:10px;letter-spacing:1px;text-transform:uppercase;color:var(--green);font-weight:900;background:#28351f;padding:6px 8px;border-radius:5px}.duration{font-size:11px;color:var(--muted)}.card h3{font-size:19px;margin:15px 0 7px}.card .desc{color:var(--muted);font-size:13px;line-height:1.45;min-height:36px}.preview{font-size:12px;line-height:1.6;color:#d6ddcf;margin:8px 0 15px;white-space:pre-line;flex:1}.card-actions{display:flex;gap:7px}.card-actions button{flex:1;padding:9px 7px;font-size:12px}.empty{padding:35px;text-align:center;color:var(--muted);border:1px dashed var(--line);border-radius:12px;grid-column:1/-1}
+.overlay{position:fixed;inset:0;background:#000b;z-index:10;display:none;align-items:center;justify-content:center;padding:14px}.overlay.show{display:flex}.modal{background:#141b14;border:1px solid #45513f;border-radius:16px;width:min(720px,100%);max-height:92vh;overflow:auto;padding:22px}.modal h2{margin:0 0 18px}.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.form-grid .full{grid-column:1/-1}label{display:block;color:var(--muted);font-size:12px;font-weight:800;margin-bottom:6px}.modal-actions{display:flex;justify-content:flex-end;gap:8px;margin-top:18px}
+.timer-modal{width:min(680px,100%);text-align:center}.timer-type{color:var(--green);font-weight:900;letter-spacing:2px;font-size:12px}.timer-title{font-size:clamp(24px,5vw,38px);margin:8px 0}.clock{font-size:clamp(68px,16vw,126px);font-weight:950;letter-spacing:-5px;font-variant-numeric:tabular-nums;margin:8px 0;color:var(--green)}.timer-status{color:var(--muted);min-height:24px}.timer-controls{display:flex;justify-content:center;gap:9px;flex-wrap:wrap;margin:16px 0}.timer-controls button{min-width:105px}.timer-workout{text-align:left;white-space:pre-line;background:#0d120d;border:1px solid var(--line);padding:14px;border-radius:10px;line-height:1.7;margin-top:16px}.wake{display:flex;align-items:center;justify-content:center;gap:10px;margin:14px auto;color:var(--muted);font-size:13px}.wake input{width:auto;accent-color:var(--green);transform:scale(1.2)}.notice{font-size:11px;color:var(--muted);line-height:1.5;margin-top:10px}
+footer{border-top:1px solid var(--line);padding:20px 4vw;text-align:center;color:var(--muted);font-size:12px}
+@media(max-width:600px){header{padding:11px 4vw}.brand{font-size:17px}.brand-mark{width:32px;height:32px}.header-actions button{font-size:11px;padding:9px}.hero-mark{display:none}.hero{margin-top:12px}.search-row{flex-direction:column}.form-grid{grid-template-columns:1fr}.form-grid .full{grid-column:auto}.modal{padding:17px}.card{min-height:200px}.clock{letter-spacing:-3px}}
+</style>
+</head>
+<body>
+<header>
+ <div class="brand"><div class="brand-mark">W</div>WOD <span>BOX</span></div>
+ <div class="header-actions"><button onclick="openEditor()">＋ Novo treino</button><button onclick="exportData()">Exportar</button><button onclick="document.getElementById('importFile').click()">Importar</button><input id="importFile" type="file" accept="application/json" hidden onchange="importData(event)"></div>
+</header>
+<main>
+ <section class="hero">
+  <div><div class="eyebrow">TREINE COM INTENÇÃO</div><h1>SUA BIBLIOTECA<br><span style="color:var(--green)">DE WODS.</span></h1><p>Encontre seu próximo desafio, monte seus próprios treinos e use o cronômetro para acompanhar cada segundo do WOD.</p></div>
+  <div class="hero-mark">🏋️</div>
+ </section>
+ <div class="search-row"><input id="search" placeholder="Pesquisar por treino, exercício ou categoria..." oninput="render()"><button class="primary" onclick="openEditor()">＋ Criar WOD</button></div>
+ <nav class="filters" id="filters"></nav>
+ <div class="section-head"><h2 id="listTitle">Todos os treinos</h2><span class="count" id="count"></span></div>
+ <section class="cards" id="cards"></section>
+</main>
+<footer>WOD BOX · Treinos organizados. Cronômetro pronto. Seu ritmo, seu desafio.</footer>
+
+<div class="overlay" id="editor">
+ <div class="modal">
+  <h2 id="editorTitle">Adicionar treino</h2>
+  <div class="form-grid">
+   <div class="full"><label>Nome do treino</label><input id="wName" placeholder="Ex.: Inferno 20'"></div>
+   <div><label>Categoria</label><select id="wCategory"></select></div>
+   <div><label>Formato do cronômetro</label><select id="wMode"><option value="stopwatch">Cronômetro livre</option><option value="amrap">AMRAP / contagem regressiva</option><option value="emom">EMOM</option><option value="fortime">For Time / tempo limite</option></select></div>
+   <div><label>Duração (minutos)</label><input id="wDuration" type="number" min="1" value="20"></div>
+   <div><label>Rounds (opcional)</label><input id="wRounds" placeholder="Ex.: 5 rounds"></div>
+   <div class="full"><label>Descrição / objetivo</label><input id="wDesc" placeholder="Ex.: Condicionamento, força e resistência"></div>
+   <div class="full"><label>Movimentos, repetições, cargas e regras</label><textarea id="wDetails" rows="8" placeholder="Ex.:&#10;400 m corrida&#10;20 Wall Balls&#10;15 Burpees"></textarea></div>
+  </div>
+  <div class="modal-actions"><button onclick="closeEditor()">Cancelar</button><button class="primary" onclick="saveWorkout()">Salvar treino</button></div>
+ </div>
+</div>
+
+<div class="overlay" id="timer">
+ <div class="modal timer-modal">
+  <div class="timer-type" id="timerType">WOD TIMER</div><h2 class="timer-title" id="timerTitle">Treino</h2>
+  <div class="clock" id="clock">20:00</div><div class="timer-status" id="timerStatus">Pronto para começar</div>
+  <div class="timer-controls">
+   <button class="primary" id="playBtn" onclick="toggleTimer()">▶ PLAY</button>
+   <button onclick="resetTimer()">↺ Reiniciar</button>
+   <button onclick="closeTimer()">Fechar</button>
+  </div>
+  <label class="wake"><input type="checkbox" id="wakeToggle" onchange="toggleWake(this.checked)"> MANTER TELA ATIVA</label>
+  <div class="timer-workout" id="timerWorkout"></div>
+  <div class="notice">A função de tela ativa usa o recurso Wake Lock do navegador quando disponível. Mantenha esta página aberta e o navegador em primeiro plano. Alguns celulares podem liberar o bloqueio ao trocar de aplicativo ou minimizar o navegador.</div>
+ </div>
+</div>
+
+<script>
+const categories=["CrossFit","HYROX","AMRAP","EMOM","FOR TIME","Treinos em dupla","Força","Ginástica","Cardio"];
+const starter=[
+ {id:"p1",name:"HYROX 50% — Treino pela metade",category:"HYROX",mode:"amrap",duration:30,rounds:"AMRAP 30'",desc:"1.600 m de corrida de buy-in · resistência",details:"1.600 m corrida de buy-in\nAMRAP 30’:\n1. Corrida 500 m\n2. SkiErg 500 m\n3. Corrida 500 m\n4. Sled Push 25 m\n5. Corrida 500 m\n6. Sled Pull 25 m\n7. Corrida 500 m\n8. Burpee Broad Jumps 40 m\n9. Corrida 500 m\n10. Row 500 m\n11. Corrida 500 m\n12. Farmer’s Carry 100 m (2 x 24 kg)\n13. Corrida 500 m\n14. Sandbag Lunges 50 m (20 kg)\n15. Corrida 500 m\n16. Wall Balls 50 reps"},
+ {id:"p2",name:"HYROX — Remada e corrida",category:"HYROX",mode:"amrap",duration:30,rounds:"AMRAP 30'",desc:"Corrida, remo, força e resistência",details:"1.600 m de corrida de buy-in\nAMRAP 30’:\n1. Corrida 500 m\n2. Remada no Ring Row 25 reps\n3. Corrida 500 m\n4. Burpee Broad Jumps 40 m\n5. Corrida 500 m\n6. Row 500 m\n7. Corrida 500 m\n8. Farmer’s Carry 100 m\n9. Corrida 500 m\n10. Sandbag Lunges 50 m\n11. Corrida 500 m\n12. Wall Balls 50 reps"},
+ {id:"p3",name:"Força — Pernas e posterior",category:"Força",mode:"stopwatch",duration:45,rounds:"4 séries",desc:"Sessão de força com foco em membros inferiores",details:"Aquecimento: 5–8 min\nAgachamento livre — 4 x 8\nLevantamento terra romeno — 4 x 10\nAvanço com halteres — 3 x 12 (cada perna)\nHip thrust — 4 x 10\nMesa flexora — 3 x 12\nDescanso: 60–90 s entre séries"},
+ {id:"p4",name:"Ginástica — Pull & Core",category:"Ginástica",mode:"fortime",duration:18,rounds:"3 rounds",desc:"Controle corporal e resistência na barra",details:"3 rounds for quality:\n8 Pull-ups (ou progressão)\n12 Toes to Bar (ou knee raises)\n20 Hollow rocks\n30 s prancha\nPriorize amplitude e técnica."},
+ {id:"p5",name:"Cardio — Engine 24",category:"Cardio",mode:"emom",duration:24,rounds:"EMOM 24'",desc:"Alternância de ergômetros e corrida",details:"EMOM 24’ — 6 voltas:\nMin 1: 12/10 cal Bike\nMin 2: 12/10 cal Row\nMin 3: 200 m Run\nMin 4: descanso"},
+ {id:"p6",name:"AMRAP — Full Body",category:"AMRAP",mode:"amrap",duration:15,rounds:"AMRAP 15'",desc:"Volume constante e movimentos funcionais",details:"AMRAP 15’:\n10 Dumbbell Snatch (alternado)\n12 Box Step-over\n14 Sit-ups\n200 m Run"},
+ {id:"p7",name:"EMOM — Barbell Cycling",category:"EMOM",mode:"emom",duration:16,rounds:"EMOM 16'",desc:"Técnica e eficiência com barra",details:"EMOM 16’ — 4 voltas:\nMin 1: 8 Power Clean (carga leve/moderada)\nMin 2: 10 Push-ups\nMin 3: 12 Air Squats\nMin 4: descanso"},
+ {id:"p8",name:"FOR TIME — Chipper",category:"FOR TIME",mode:"fortime",duration:20,rounds:"Time cap 20'",desc:"Complete a sequência no menor tempo possível",details:"For Time — cap 20’:\n50 Double Unders (ou 100 singles)\n40 Wall Balls\n30 Box Jump Overs\n20 Burpees\n10 Power Cleans"},
+ {id:"p9",name:"CrossFit — 5 rounds",category:"CrossFit",mode:"fortime",duration:25,rounds:"5 rounds",desc:"Condicionamento geral com barra e ginástica",details:"5 rounds for time:\n400 m Run\n15 Kettlebell Swings\n12 Push-ups\n9 Front Squats\n6 Pull-ups"},
+ {id:"p10",name:"Força — Upper Body",category:"Força",mode:"stopwatch",duration:40,rounds:"4 séries",desc:"Força de empurrar e puxar",details:"Supino — 4 x 6–8\nRemada curvada — 4 x 8\nDesenvolvimento — 3 x 10\nPuxada na barra — 3 x 8–10\nPrancha — 3 x 45 s"}
+];
+const partner=[
+ {id:"d1",name:"M.M.C. — Macho, Murph, Coelho",category:"Treinos em dupla",mode:"fortime",duration:40,rounds:"10 rounds",desc:"Duplas · cargas RX / INT / SC",details:"10 ROUNDS — DUPLAS\n200 m Run\n10 Pull-up\n20 Push-up\n30 Air Squat\n2 Macho Man (3 Power Clean + 3 Front Squat + 3 Shoulder to Overhead)\n\nCargas:\nRX: 135/95 lb\nINT: 115/75 lb\nSC: 95/65 lb\n\nFonte: PDF enviado, página 1."},
+ {id:"d2",name:"Black Rabbit",category:"Treinos em dupla",mode:"amrap",duration:35,rounds:"AMRAP 35'",desc:"4 rounds + blocos sincronizados",details:"AMRAP 35’ — DUPLAS\n4 ROUNDS:\n400 m Run\n10 Power Snatch\n8 Bar Muscle-up\nDescanso 1’\n\n30–24–18:\nDeadlift\nHSPU\nBox Jump\nDescanso 1’\n\n15 Chest to Bar\n30 KBS\n45 Air Squat SYNC\n50 Push-up SYNC\n45 Air Squat SYNC\n30 KBS\n15 Chest to Bar\nDescanso 1’\n\nAMRAP:\n6 Clean & Jerk\n8 Wall Walk\n10 Burpee Face Bar SYNC\n\nFonte: PDF enviado, página 2."},
+ {id:"d3",name:"Macaw On Fire — WOD Final",category:"Treinos em dupla",mode:"fortime",duration:15,rounds:"Time cap 15'",desc:"WOD final · movimentos sincronizados",details:"FOR TIME — 15 MINUTOS\n50 Wall Ball + Sync. Air Squat (2)\n40 Chest to Bar / Pull-up\n30 Kettlebell Sync. Lunge (3)\n20 HSPU (mín. 10) + Push-up e/ou 10 Sync. Push-up\n15 (5+5+5): 1 Clean + 2 Fronts + 1 Jerk\n20 HSPU (mín. 10) + Push-up e/ou 10 Sync. Push-up\n30 Kettlebell Sync. Lunge (3)\n40 Chest to Bar / Pull-up\n50 Wall Ball + Sync. Air Squat (2)\n\nCargas do cartaz:\nWall Ball: masc. 20/16 lb; fem. 14/10 lb\nKettlebell: masc. 24/20 kg; fem. 16/12 kg\nBarbell: masc. 125/95 lb; fem. 85/65 lb\n\nFonte: PDF enviado, página 3."},
+ {id:"d4",name:"Princesa Isabel",category:"Treinos em dupla",mode:"fortime",duration:28,rounds:"4 rounds · cap 28'",desc:"Corrida sincronizada e movimentos divididos/sync",details:"4 ROUNDS — CAP 28’\n400 m Run SYNC\n40 DB Snatch — DIVIDE\n20 Push-up — SYNC\n400 m Run SYNC\n40 Wall Ball\n20 Pull-up Strict\n100 Double Under\n\nFonte: PDF enviado, página 5."},
+ {id:"d5",name:"Crime e Castigo",category:"Treinos em dupla",mode:"fortime",duration:30,rounds:"For Time · 30'",desc:"Duplas · cargas RX / INT / SC",details:"FOR TIME — 30’ — DUPLAS\n96 Air Squat\n11 Pull-up (cada)\n200 m Run SYNC\n\n96 Front Squat\n27 Chest to Bar\n200 m Run SYNC\n\n96 Wall Ball\n11 Pull-up (cada)\n200 m Run SYNC\n\n96 Front Rack Lunges\n27 Chest to Bar\n200 m Run SYNC\n\n96 Medball Clean\n11 BMU (cada)\n200 m Run SYNC\n\nCargas:\nRX: 95/75 lb\nINT: 75/55 lb\nSC: 65/45 lb\n\nFonte: PDF enviado, página 9."},
+ {id:"d6",name:"Dupla AMRAP 30' — CrossFit Selva",category:"Treinos em dupla",mode:"amrap",duration:30,rounds:"AMRAP 30'",desc:"Corrida em dupla; demais movimentos divididos",details:"DUPLA AMRAP 30’ — CAP 30’\n200 m Run Syncro\n12 C2B / 24 Pull-up\n10 Squat Snatch\n12 C2B / 24 Pull-up\n100 DU / 200 SU\n12 C2B / 24 Pull-up\n10 Overhead Squat\n12 C2B / 24 Pull-up\n\nCorrida em dupla. Dividam os movimentos como quiserem.\nCarga indicada: RX 115/75 lb.\n\nFonte: PDF enviado, página 14."},
+ {id:"d7",name:"Eu Quero Doce, Eu Quero Bala",category:"Treinos em dupla",mode:"emom",duration:25,rounds:"5 rounds · 4 min cada",desc:"WOD for pairs · atletas A e B",details:"DUPLAS — 5 ROUNDS\nA cada 4 minutos, realizar:\n\nATLETA A:\n30 Wall Ball\n200 m Run\nMAX Box Jump Over\n\nATLETA B:\n8 Devil Clusters\n7 BMU/RMU (below) 14 Pull\nMAX Burpee Box Jump Over\n\nREST: 1’\n\nDivisão do MAX:\nRounds 1, 3 e 5: MAX Burpee Box Jump Over\nRounds 2 e 4: MAX Box Jump Over\n\nFonte: PDF enviado, página 15."},
+ {id:"d8",name:"Os Eliminados",category:"Treinos em dupla",mode:"fortime",duration:40,rounds:"6 rounds · cap 40'",desc:"LPO · cardio · ginástica",details:"WOD EM DUPLA — 40 MIN\n6 ROUNDS — CAP 40’\n15/12 cal Row\n8 Power Snatch (135/95 lb)\n10 Toes to Bar\n8 Synchro Burpee Over Bar\n12 Box Jump Overs\n8 Shoulder to Overhead (135/95 lb)\n400 m Run em dupla\n\nRegras:\nDividam as reps como quiserem.\nBurpees e corrida sincronizados.\nCada dupla termina junta a corrida.\n\nFonte: PDF enviado, página 17."}
+];
+let workouts=[...starter,...partner], activeCategory="Todos", editingId=null;
+function esc(s){return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
+function init(){
+ const saved=localStorage.getItem("wodbox-workouts");
+ if(saved){try{workouts=JSON.parse(saved)}catch(e){}}
+ const sel=document.getElementById("wCategory");sel.innerHTML=categories.map(c=>`<option>${c}</option>`).join("");
+ document.getElementById("filters").innerHTML=["Todos",...categories].map(c=>`<button class="filter ${c==="Todos"?"active":""}" onclick="setCategory('${c.replace(/'/g,"\\'")}',this)">${c}</button>`).join("");
+ render();
+}
+function persist(){localStorage.setItem("wodbox-workouts",JSON.stringify(workouts))}
+function setCategory(c,el){activeCategory=c;document.querySelectorAll(".filter").forEach(b=>b.classList.remove("active"));el.classList.add("active");render()}
+function render(){
+ const q=document.getElementById("search").value.toLowerCase().trim();
+ const list=workouts.filter(w=>(activeCategory==="Todos"||w.category===activeCategory)&&(!q||[w.name,w.category,w.desc,w.details].join(" ").toLowerCase().includes(q)));
+ document.getElementById("listTitle").textContent=activeCategory==="Todos"?"Todos os treinos":activeCategory;
+ document.getElementById("count").textContent=`${list.length} treino(s)`;
+ document.getElementById("cards").innerHTML=list.length?list.map(w=>`<article class="card">
+ <div class="card-top"><span class="tag">${esc(w.category)}</span><span class="duration">${esc(w.rounds||"")} · ${w.duration||0} min</span></div>
+ <h3>${esc(w.name)}</h3><div class="desc">${esc(w.desc||"")}</div>
+ <div class="preview">${esc(w.details.split("\\n").slice(0,4).join("\n"))}${w.details.split("\n").length>4?"\n…":""}</div>
+ <div class="card-actions"><button class="primary" onclick="openTimer('${w.id}')">▶ Iniciar WOD</button><button onclick="openEditor('${w.id}')">Editar</button><button class="warn" onclick="deleteWorkout('${w.id}')">Excluir</button></div>
+ </article>`).join(""):`<div class="empty">Nenhum treino encontrado. Experimente outra pesquisa ou crie um novo WOD.</div>`;
+}
+function openEditor(id){
+ editingId=id||null;const w=workouts.find(x=>x.id===id);
+ document.getElementById("editorTitle").textContent=w?"Editar treino":"Adicionar treino";
+ document.getElementById("wName").value=w?.name||"";
+ document.getElementById("wCategory").value=w?.category||"CrossFit";
+ document.getElementById("wMode").value=w?.mode||"stopwatch";
+ document.getElementById("wDuration").value=w?.duration||20;
+ document.getElementById("wRounds").value=w?.rounds||"";
+ document.getElementById("wDesc").value=w?.desc||"";
+ document.getElementById("wDetails").value=w?.details||"";
+ document.getElementById("editor").classList.add("show");
+}
+function closeEditor(){document.getElementById("editor").classList.remove("show")}
+function saveWorkout(){
+ const name=document.getElementById("wName").value.trim(),details=document.getElementById("wDetails").value.trim();
+ if(!name||!details){alert("Informe o nome do treino e os movimentos.");return}
+ const w={id:editingId||("u"+Date.now()),name,category:document.getElementById("wCategory").value,mode:document.getElementById("wMode").value,duration:Math.max(1,Number(document.getElementById("wDuration").value)||20),rounds:document.getElementById("wRounds").value,desc:document.getElementById("wDesc").value,details};
+ if(editingId)workouts=workouts.map(x=>x.id===editingId?w:x);else workouts.unshift(w);
+ persist();closeEditor();render();
+}
+function deleteWorkout(id){const w=workouts.find(x=>x.id===id);if(confirm(`Excluir "${w.name}"?`)){workouts=workouts.filter(x=>x.id!==id);persist();render()}}
+function exportData(){const blob=new Blob([JSON.stringify(workouts,null,2)],{type:"application/json"}),a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="wod-box-treinos.json";a.click();URL.revokeObjectURL(a.href)}
+function importData(e){const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{try{const d=JSON.parse(r.result);if(!Array.isArray(d))throw 0;workouts=[...d,...workouts.filter(w=>!d.some(x=>x.id===w.id))];persist();render();alert("Treinos importados.")}catch(err){alert("Arquivo JSON inválido.")}};r.readAsText(f);e.target.value=""}
+
+let current=null,remaining=0,elapsed=0,interval=null,running=false,wakeLock=null,emomMinute=-1;
+function openTimer(id){
+ current=workouts.find(w=>w.id===id);if(!current)return;
+ document.getElementById("timerTitle").textContent=current.name;
+ document.getElementById("timerType").textContent=current.mode==="amrap"?"AMRAP":current.mode==="emom"?"EMOM":current.mode==="fortime"?"FOR TIME":"STOPWATCH";
+ document.getElementById("timerWorkout").textContent=current.details;
+ resetTimer();document.getElementById("timer").classList.add("show");
+}
+function fmt(s){s=Math.max(0,Math.floor(s));return String(Math.floor(s/60)).padStart(2,"0")+":"+String(s%60).padStart(2,"0")}
+function updateClock(){
+ const mode=current.mode,seconds=mode==="stopwatch"?elapsed:remaining;
+ document.getElementById("clock").textContent=fmt(seconds);
+ if(mode==="emom"){const m=Math.floor(elapsed/60),sec=elapsed%60;document.getElementById("timerStatus").textContent=`Minuto ${m+1} · ${sec===0?"Início do minuto":sec<10?"Prepare-se": "Mantenha o ritmo"}`;}
+}
+function toggleTimer(){
+ if(!current)return;
+ if(running){clearInterval(interval);running=false;document.getElementById("playBtn").textContent="▶ CONTINUAR";document.getElementById("timerStatus").textContent="Pausado";return}
+ running=true;document.getElementById("playBtn").textContent="Ⅱ PAUSAR";
+ if(current.mode!=="stopwatch"&&remaining<=0&&elapsed===0)remaining=current.duration*60;
+ interval=setInterval(()=>{
+  elapsed++;
+  if(current.mode==="stopwatch"||current.mode==="emom"){if(current.mode==="stopwatch"){}}
+  else remaining--;
+  updateClock();
+  if(current.mode==="emom"&&elapsed%60===0){document.getElementById("timerStatus").textContent=`Começou o minuto ${Math.floor(elapsed/60)+1}`;try{navigator.vibrate?.(120)}catch(e){}}
+  if(current.mode!=="stopwatch"&&current.mode!=="emom"&&remaining<=0){clearInterval(interval);running=false;document.getElementById("playBtn").textContent="▶ PLAY";document.getElementById("timerStatus").textContent="TEMPO ENCERRADO";try{navigator.vibrate?.([250,100,250])}catch(e){}}
+ },1000);
+}
+function resetTimer(){
+ clearInterval(interval);running=false;elapsed=0;remaining=current?(current.mode==="stopwatch"||current.mode==="emom"?0:current.duration*60):0;
+ document.getElementById("playBtn").textContent="▶ PLAY";
+ document.getElementById("timerStatus").textContent=current?.mode==="stopwatch"?"Cronômetro pronto":current?.mode==="emom"?"EMOM pronto para começar":"Pronto para começar";
+ updateClock();
+}
+function closeTimer(){clearInterval(interval);running=false;document.getElementById("timer").classList.remove("show");if(document.getElementById("wakeToggle").checked){document.getElementById("wakeToggle").checked=false;releaseWake()}}
+async function toggleWake(on){
+ if(!on){await releaseWake();return}
+ if(!("wakeLock" in navigator)){alert("Este navegador não oferece suporte ao bloqueio de tela ativa. Tente usar Chrome ou Safari atualizado.");document.getElementById("wakeToggle").checked=false;return}
+ try{wakeLock=await navigator.wakeLock.request("screen");wakeLock.addEventListener("release",()=>{wakeLock=null;document.getElementById("wakeToggle").checked=false});}
+ catch(e){alert("Não foi possível manter a tela ativa. Verifique as permissões e mantenha a página em primeiro plano.");document.getElementById("wakeToggle").checked=false}
+}
+async function releaseWake(){try{if(wakeLock)await wakeLock.release()}catch(e){}wakeLock=null}
+document.addEventListener("visibilitychange",async()=>{if(document.visibilityState==="visible"&&document.getElementById("wakeToggle").checked&&"wakeLock" in navigator){try{wakeLock=await navigator.wakeLock.request("screen")}catch(e){}}});
+init();
+</script>
+</body>
+</html>
